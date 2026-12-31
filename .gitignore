@@ -1,0 +1,14 @@
+*
+!.gitignore
+!README.md
+!LICENSE
+!settings.py
+!inbox.py
+!mail_auth.py
+!dotmail.py
+!serve.py
+!test_dotmail.py
+!index.html
+!docs/
+!docs/inbox.png
+!docs/desktop.png
