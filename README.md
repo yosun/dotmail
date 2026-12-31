@@ -1,20 +1,22 @@
 # Dotmail
 
-**One Dot. A separate inbox for every idea.**
+**Are your Dot messages a giant mess? Organize them with Dotmail.**
 
-Ask about a train while your Dot is working on a film. Come back tomorrow and the train is in **Travel**, the shot list is in **Film**, and neither is buried in a mile of chat.
+You ask Dot five things at once. By the time you get back to the first one, the answer is somewhere up there. So you scroll. Or ask again.
 
-Dotmail is an independent, open-source macOS client for people who already have a [Dot email address](https://help.openai.com/en/articles/20001732). It uses real email threads, so you can start a conversation here and pick it up in Gmail. No developer API key, hosted relay, or additional AI subscription from this project.
+Give each topic its own thread. See what’s new across all of them in one inbox, search for the few words you remember, and reply right where you left off.
+
+Dotmail is an independent, open-source macOS app that works through your [Dot email address](https://help.openai.com/en/articles/20001732). Start a thread here and continue in Gmail. It organizes your emails with Dot, not your existing ChatGPT history.
 
 ![Dotmail's Dot theme with six fictional threads and a conversation about shooting a lighthouse](docs/inbox.png)
 
 **[Download the demo](https://github.com/yosun/dotmail/archive/refs/heads/main.zip)** · Unzip and open **index.html** directly in a browser. Try searching for `foghorn`, switch from Dot to Classic, or open Desktop → Travel. The preview uses fictional messages. It cannot send.
 
-## The desktop is your filing system
+## One inbox, or just the topic you’re working on
 
 ![Fourteen illustrated shortcuts including a camera, film slate, airplane and calendar](docs/desktop.png)
 
-- **One conversation per decision.** Compose inside Film to add `[Film]` to the subject. Reply keeps the email thread. Switch to Global Dotmail for the whole picture.
+- **Keep related conversations together.** Start a thread in Travel and Dotmail adds `[Travel]` to the subject. Switch to Global Dotmail to see every topic together.
 - **No opaque sorting.** A bracketed tag wins. Otherwise subject keywords can put a conversation in several views. Edit the `spaces` array in index.html to make it yours.
 - **Mail when you need structure, bubbles when you need speed.** Pin, label, archive or mark for action. In Dot and Bubbles, Enter sends and Shift+Enter inserts a line break. Classic uses the Send button.
 - **Find the line you remember.** Search local subjects, labels, drafts and message bodies. All search words must match. Select All for archived mail and load older conversations before searching further back.
