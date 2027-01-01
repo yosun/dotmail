@@ -63,3 +63,8 @@ python3 -m unittest -v
 Tests simulate Gmail with a disposable profile. They cover reply headers, duplicate attempts, uncertain sends, wrong destinations and draft persistence. The frontend is plain HTML, CSS and JavaScript. The Python server binds to loopback only. Please use fictional data for contributions and screenshots. The repository uses an allowlist in .gitignore; explicitly add new source files to it.
 
 MIT licensed. Unofficial community project, not affiliated with or endorsed by OpenAI, Google or Apple.
+
+### Markdown
+Use **Preview** in the composer (+ → Preview in compact themes). Headings, lists, tables, links and fenced code render locally. The message stays plain Markdown for copying and sending. Raw HTML and inline images are disabled. The bundled markdown-it renderer includes its MIT license.
+
+For maintainers: edit the marked formatter in main's index.html, then run `python3 sync_markdown.py ../demo/index.html ../desktop/dist/index.html` with the paths to your staged builds. This copies only the shared renderer, never mail or configuration. Test each build before publishing separately.
