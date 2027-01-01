@@ -10,7 +10,9 @@ Dotmail is an independent, open-source macOS app that works through your [Dot em
 
 ![Dotmail's Dot theme with six fictional threads and a conversation about shooting a lighthouse](docs/inbox.png)
 
-**[Download the demo](https://github.com/yosun/dotmail/archive/refs/heads/main.zip)** · Unzip and open **index.html** directly in a browser. Try searching for `foghorn`, switch from Dot to Classic, or open Desktop → Travel. The preview uses fictional messages. It cannot send.
+**[Try the live demo](https://yosun.github.io/dotmail/)** · No download or sign-in. Search for `foghorn`, switch from Dot to Classic, or open Desktop → Travel. The demo uses fictional messages, cannot send mail, and resets when you reload.
+
+Prefer to try it offline? [Download the ZIP](https://github.com/yosun/dotmail/archive/refs/heads/main.zip), unzip it and open **index.html** directly in a browser.
 
 ## One inbox, or just the topic you’re working on
 
