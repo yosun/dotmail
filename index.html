@@ -1001,7 +1001,19 @@ body #desktop .desktopBadge{top:-3px;right:-3px;border:1px solid #fff6;backgroun
 </style></head>
   <body>
 
-<div style="font-size:13px;text-align:center;padding:7px 12px;background:#182338;color:#edf3ff">Interactive demo · Fictional messages only · Changes reset on reload &nbsp; <a style="color:#aedaff" href="https://github.com/yosun/dotmail" rel="noopener noreferrer">Get Dotmail ↗</a></div>
+<style>
+#simBanner{background:#182338;color:white;font:13px/1.4 system-ui;display:flex;gap:6px 16px;align-items:center;justify-content:center;padding:8px 12px;flex-wrap:wrap}
+#simJump{background:none;border:none;padding:0;color:white;text-decoration:underline;font:inherit;cursor:pointer}#simBanner a{color:#aadaff;font-weight:600}
+#inbox #mailDetail .simCompose{flex:none;position:sticky;bottom:0;background:var(--mail-paper);padding:7px 0;z-index:2}
+#inbox #mailDetail .simRow{display:flex;align-items:end;padding:5px 6px 5px 14px;gap:6px;background:white;border-radius:23px;border:1px solid #9cacc4;box-shadow:0 2px 7px #17345010}
+#inbox #mailDetail .simRow:focus-within{box-shadow:0 0 0 3px #1683ff33;border-color:#1675d9}
+#inbox #mailDetail #simInput{display:block;background:none;border:none;box-shadow:none;outline:none;flex:1;min-width:0;resize:none;font:16px/22px system-ui;padding:6px 0;color:#162338;max-height:120px}
+#inbox #mailDetail #simSend{background:#1474e8!important;color:white!important;border-radius:50%!important;width:34px;height:34px;min-width:34px;min-height:34px;background:#1074df;color:white;font:600 22px/1 system-ui;padding:0;border:none;cursor:pointer}
+#inbox #mailDetail #simSend:disabled{background:#a6b7cb!important;cursor:default}
+#simStatus{font:12px/1.5 system-ui;color:var(--mail-muted);text-align:center;margin-top:5px}
+@media(min-width:861px){#inbox .mailWindow{height:calc(100dvh - 62px)!important}}
+</style>
+<div id="simBanner"><span><b>Local simulation</b> · Nothing sends. Reload to reset. <button id="simJump">Try a reply</button></span><a href="https://github.com/yosun/dotmail/archive/refs/heads/main.zip" rel="noreferrer">Download Dotmail ↓</a><a href="https://github.com/yosun/dotmail#readme" target="_blank" rel="noopener noreferrer">Run your own ↗</a></div>
     <main>
       <nav class="wbnav">
         <button id="navdesktop">Desktop</button
@@ -2865,6 +2877,10 @@ let state=samples(), current=null;
 const select=get("Label");
 select.add(new Option("All labels",""));
 for (const l of new Set(state.threads.map(t=>t.label))) select.add(new Option(l,l));
+E("simJump").onclick=()=>{
+ if(E("inbox").hidden||!E("simInput"))selectScope(spaces[0]);
+ const input=E("simInput");input.scrollIntoView({block:"center"});input.focus({preventScroll:true});
+};
 E("reset").onclick=()=>{state=samples();selectScope(spaces[0])};
 get("Theme").value="dot";
 get("Theme").onchange=()=>E("inbox").dataset.mailTheme=get("Theme").value;
@@ -2888,7 +2904,7 @@ function paint(){
  get("ListTitle").textContent=v+" · "+rows.length;
  const box=get("List"); box.replaceChildren();
  for(const t of rows){
- const last=t.messages[v==="Sent"?0:1],draft="",view=v,cleanText=m=>m.text,demo=true;
+ const last=v==="Sent"?t.messages.findLast(m=>m.mine):t.messages.at(-1),draft=t.draft,view=v,cleanText=m=>m.text,demo=true;
  const b=button("",()=>{current=t;paint();if(innerWidth<860)get("Detail").scrollIntoView()});
             b.className = "mailRow" + (t.unread ? " unread" : "");
             b.setAttribute("aria-pressed", String(current?.id === t.id));
@@ -2980,7 +2996,34 @@ const text=element("div",m.text);
 
  historyBox.append(a);
  }
- get("Notice").textContent="Explore the sample inbox. No sign-in or sending.";
+ const composer=element("div",""),line=element("div",""),input=element("textarea",""),status=element("div","");
+ composer.className="simCompose";line.className="simRow";status.id="simStatus";status.setAttribute("role","status");
+ status.textContent=t.messages.length>2?"Simulated reply · Nothing was sent":"Try a reply · Enter to send locally";
+ input.id="simInput";input.rows=1;input.maxLength=4000;input.placeholder="Message Dot…";input.setAttribute("aria-label","Simulate a reply to Dot");input.autocomplete="off";input.spellcheck=false;input.value=t.draft;
+ const send=button("↑",()=>{
+   const message=input.value.trim();if(!message||current!==t)return;
+   const canned=[
+    "What if we cut to black and let the foghorn carry the last beat?",
+    "One more thing for the train: save the station map offline.",
+    "How about pairing a travel diary with a short story set in the same city?",
+    "Try comparing moonlight with a streetlamp. Which one stays above the moth?",
+    "Keep the rain location as a separate line so you can compare both budgets.",
+    "Try the same shot ten minutes apart. Watch the streetlights change the shadows.",
+    "I’d open Friday’s review with one thing worth repeating."
+   ];
+   const now=Date.now();
+   const answer=t.messages.length===2?canned[Number(t.id.slice(7))]:"This is a local demo. Download Dotmail to continue with your own Dot.";
+   t.messages.push({text:message,mine:true,date:now},{text:answer,mine:false,date:now+1});
+   t.updated=now;t.draft="";
+   paint();const next=E("simInput");if(next)next.focus({preventScroll:true});
+ });
+ send.id="simSend";send.title="Send locally";send.setAttribute("aria-label","Send locally");
+ function size(){input.style.height="auto";input.style.height=Math.min(120,input.scrollHeight)+"px";send.disabled=!input.value.trim()}
+ input.oninput=()=>{t.draft=input.value;size()};
+ input.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!e.repeat)send.click()}};
+ line.append(input,send);composer.append(line,status);panel.append(composer);size();
+ historyBox.scrollTop=historyBox.scrollHeight;
+ get("Notice").textContent="";
 }
 selectScope(spaces[0]);renderDesktop();
 if(location.hash==="#desktop")view("desktop");
