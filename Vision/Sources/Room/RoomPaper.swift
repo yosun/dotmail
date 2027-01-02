@@ -2,6 +2,7 @@ import RealityKit
 import SwiftUI
 
 struct RoomPaper: View {
+    @Environment(Room.self) private var room
     @Environment(Mailbox.self) private var box
     @Environment(\.openWindow) private var openWindow
     let link: WindowLink
@@ -20,7 +21,10 @@ struct RoomPaper: View {
                                 .font(.system(size: 23, weight: .bold)).lineLimit(1)
                             ForEach(stack.messages.prefix(3), id: \.self) { id in
                                 if let card = box.timeline.sources[id] {
-                                    Text(card.thread.name).lineLimit(1)
+                                    HStack(spacing: 8) {
+                                        Circle().fill(Color(uiColor: .thread(card.thread.id))).frame(width: 10, height: 10)
+                                        Text(card.thread.name).lineLimit(1)
+                                    }
                                 }
                             }
                         }
@@ -76,17 +80,37 @@ struct RoomPaper: View {
             }
             .hoverEffect(.highlight)
             .accessibilityHint(link.stack ? "Open day stack" : "View in thread")
-            HStack(spacing: 12) {
+            HStack(spacing: 2) {
+                let topics = box.threadMap.threads(at: link)
+                let selected = room.reading?.link == link ? room.reading?.threadID : nil
+                if let id = selected ?? topics.first {
+                    Button {
+                        if room.reading?.link == link { room.reading = nil }
+                        else { room.follow(id, on: link, in: box) }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Circle().fill(Color(uiColor: .thread(id))).frame(width: 12, height: 12)
+                            Text(room.reading?.link == link ? "Close" : topics.count > 1 ? "Threads" : "Thread")
+                            if !link.stack && box.timeline.sources[link.id]?.hasLater == true {
+                                Image(systemName: "arrow.turn.down.right").font(.caption.bold())
+                                    .accessibilityLabel("Later replies")
+                            }
+                        }
+                        .frame(width: 132, height: 56).contentShape(.capsule)
+                    }
+                    .hoverEffect(.highlight)
+                    .accessibilityHint("Read earlier and later exchanges in the room")
+                }
                 Button(action: move) {
                     Label("Move", systemImage: "arrow.up.and.down.and.arrow.left.and.right")
-                        .frame(width: 126, height: 56).contentShape(.capsule)
+                        .frame(width: 108, height: 56).contentShape(.capsule)
                 }
                 .hoverEffect(.highlight)
                 Button(action: unplace) {
                     Label("Take down", systemImage: "pin.slash")
-                        .frame(width: 168, height: 56).contentShape(.capsule)
+                        .labelStyle(.iconOnly).frame(width: 64, height: 56).contentShape(.capsule)
                 }
-                .hoverEffect(.highlight)
+                .hoverEffect(.highlight).help("Take down")
                 .accessibilityHint("Keeps this on your Desktop")
             }
             .font(.system(size: 17, weight: .semibold))

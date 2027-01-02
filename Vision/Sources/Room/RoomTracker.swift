@@ -16,7 +16,9 @@ import SwiftUI
     private var meshes = [UUID: Task<Void, Never>]()
     private var bodies = [WindowLink: Entity]()
     private var locations = RoomLocations()
-    private var trackedBodies = [UUID: Entity]()
+    private var trackedBodies = [UUID: WindowLink]()
+    private let threads = RoomThreads()
+    private weak var readerView: ViewAttachmentEntity?
     private var known = Set<UUID>()
     private var adding: UUID?
     private let preview = Entity()
@@ -41,7 +43,7 @@ import SwiftUI
            box.placements.isEmpty, let day = box.timeline.sections(.day).dropFirst().first {
             // Run the same placement and save path as a tap on each test surface.
             for wall in [true, false] {
-                room.pending = wall ? box.peel("budget-1") : box.peelDay(day)
+                room.pending = wall ? box.peel("budget-0") : box.peelDay(day)
                 refreshSurfaces()
                 if let panel = surfaces.values.first(where: { ($0.position.x > 0) == wall }) {
                     tap(panel, at: panel.position)
@@ -49,6 +51,11 @@ import SwiftUI
             }
             refreshSurfaces()
             reconcile()
+        }
+        if CommandLine.arguments.contains("-ThreadPreview"), box.mode == .demo,
+           let wall = box.threadMap.links(for: "budget").last {
+            room.follow("budget", on: wall, in: box)
+            connect()
         }
         #endif
         #else
@@ -232,6 +239,10 @@ import SwiftUI
     }
 
     func tap(_ surface: Entity, at point: SIMD3<Float>) {
+        if active, room.pending == nil, let path = threads.path(for: surface) {
+            room.follow(path.threadID, on: path.to, in: box)
+            return
+        }
         guard active, room.ready, !room.saving, let link = room.pending,
               surfaces.values.contains(where: { $0 === surface }) else { return }
         let normal = surface.orientation.act([0, 1, 0])
@@ -284,9 +295,13 @@ import SwiftUI
 
     private func updatePose(_ key: UUID, anchor: UUID, pose: simd_float4x4?) {
         locations.update(key, anchor: anchor, pose: pose)
-        if let entity = trackedBodies[key], let current = locations[key] {
+        if let link = trackedBodies[key], let entity = bodies[link], let current = locations[key] {
             // Refinements are frequent. Move only this entity without rebuilding SwiftUI.
             entity.transform = Transform(matrix: current)
+            threads.moved(link, bodies: bodies)
+            if room.reading?.link == link, let readerView {
+                positionReader(readerView, on: entity)
+            }
         } else {
             reconcile()
         }
@@ -330,13 +345,45 @@ import SwiftUI
                 room.root.addChild(body)
             }
             if let key = item.pin.anchorID ?? item.pin.image?.id {
-                trackedBodies[key] = bodies[item.link]
+                trackedBodies[key] = item.link
             }
         }
         for link in room.visible.subtracting(visible) {
             bodies.removeValue(forKey: link)?.removeFromParent()
         }
         if visible != room.visible { room.visible = visible }
+        connect()
+    }
+
+    func connect() {
+        guard active else { return }
+        if let selection = room.reading, !room.visible.contains(selection.link)
+            || !box.threadMap.threads(at: selection.link).contains(selection.threadID) { room.reading = nil }
+        if room.reading == nil {
+            readerView?.removeFromParent()
+            readerView = nil
+        }
+        let paths = room.showThreads ? box.threadMap.paths(visible: room.visible) : []
+        threads.show(paths, focus: room.reading?.threadID, bodies: bodies, in: room.root)
+    }
+
+    func attachReader(_ view: ViewAttachmentEntity, to link: WindowLink) {
+        guard let body = bodies[link] else { return }
+        if readerView !== view {
+            readerView?.removeFromParent()
+            readerView = view
+        }
+        let width = view.attachment.bounds.extents.x
+        view.scale = SIMD3(repeating: width > 0 ? 0.38 / width : 1)
+        positionReader(view, on: body)
+        if view.parent !== body { body.addChild(view) }
+    }
+
+    private func positionReader(_ view: ViewAttachmentEntity, on body: Entity) {
+        // Stand the reader up on a desk, or suspend it just above a wall note.
+        let flat = body.orientation.act([0, 0, 1]).y > 0.7
+        view.position = flat ? [0, 0.18, 0.15] : [0, 0.29, 0.035]
+        view.orientation = simd_quatf(angle: flat ? 1.16 : 0, axis: [1, 0, 0])
     }
 
     func attach(_ view: ViewAttachmentEntity, to link: WindowLink, preview isPreview: Bool = false) {

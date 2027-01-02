@@ -13,6 +13,7 @@ final class Mailbox {
     private let service = GmailService()
     private var workspace = Workspace(mode: .demo, mail: .sample())
     private(set) var timeline = Timeline([])
+    private(set) var threadMap = ThreadMap()
     private(set) var busy = false
     private(set) var canRetireAnchors = true
     var warning: String?
@@ -46,6 +47,25 @@ final class Mailbox {
             workspace = Workspace(mode: .live, mail: History(), owner: owner, dot: dot)
         }
         timeline = Timeline(mail.threads)
+        updateThreads()
+    }
+
+    private func updateThreads() {
+        let index = ThreadMap(workspace: id, mail: mail, timeline: timeline, placements: placements)
+        if index != threadMap { threadMap = index }
+    }
+
+    func source(on link: WindowLink, threadID: String) -> Exchange? {
+        guard contains(link) else { return nil }
+        if link.stack {
+            let ids = mail.stacks.first { $0.id == link.id }?.messages ?? []
+            for id in ids {
+                if let exchange = timeline.sources[id], exchange.thread.id == threadID { return exchange }
+            }
+        } else if let exchange = timeline.sources[link.id], exchange.thread.id == threadID {
+            return exchange
+        }
+        return nil
     }
 
     func link(_ id: String, stack: Bool = false) -> WindowLink {
@@ -61,7 +81,10 @@ final class Mailbox {
 
     @discardableResult
     private func persist(reindex: Bool = true) -> Bool {
-        if reindex { timeline = Timeline(mail.threads) }
+        if reindex {
+            timeline = Timeline(mail.threads)
+            updateThreads()
+        }
         do {
             var parent = file.deletingLastPathComponent()
             try FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
@@ -110,6 +133,7 @@ final class Mailbox {
             workspace = old
             throw PlacementError.save
         }
+        updateThreads()
     }
 
     func remove(_ key: WindowLink) {
@@ -117,6 +141,7 @@ final class Mailbox {
         let old = workspace
         workspace.remove(key)
         if !persist(reindex: false) { workspace = old }
+        updateThreads()
     }
 
     func replace(_ snapshot: History?) {

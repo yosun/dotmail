@@ -26,6 +26,16 @@ A card pairs an incoming message with the preceding outgoing message when adjace
 
 Room uses [ARKit world anchors](https://developer.apple.com/documentation/visionos/tracking-points-in-world-space) for fixed locations and [image tracking](https://developer.apple.com/documentation/visionos/tracking-images-in-3d-space) for prints. Dotmail saves anchor IDs and reduced copies of chosen images in the local workspace. It does not save a room scan, upload target images, or put placements into history snapshots. Switching workspaces clears these associations. If recognition fails after the room changes or tracking data is reset, place the note again from Desktop.
 
+## Follow a conversation across the room
+
+Place yesterday’s stack on a table and today’s **Location budget** answer on a wall. A colored line joins those two items. Its arrow points toward the later part of the conversation. A stack can be part of several conversations. Dotmail uses the original thread and message IDs, so unrelated conversations with the same subject stay separate.
+
+- Select **Thread** on a note, or select a line’s arrow. A reader opens above the paper at the next exchange, or the preceding one if the note is already the latest. The other conversations’ lines disappear while you follow this one.
+- Use the arrows to read earlier and later exchanges, including ones you haven’t peeled. Select the text to jump to the source in the inbox. **Peel** lets you place another exchange. Browsing leaves the original note in place.
+- Select **Threads** on a day stack and use the conversation name in the reader to switch topics. **All threads** closes the reader. **Hide threads** clears the lines without taking anything down.
+
+Lines follow tracked notes and images. If a note disappears from tracking, the remaining visible notes connect in message order. Dotmail rebuilds the connections on relaunch. To keep a crowded room readable, the overview draws up to 32 connections, with up to three between the same two items. Selecting a conversation shows its complete visible chain.
+
 ## Bring your own mail
 
 - **Offline copy**. In Dotmail on your Mac, load the history you need. Choose **Settings → Export for Vision Pro**. The JSON contains loaded mail, including archived messages, and saved Desktop links. Keep this plain-text file private. Transfer it to Files on Vision Pro. In Dotmail, tap the gear next to **Sample** or **Snapshot**, select **Import history**, choose the file and confirm replacement. The import limit is 32 MB. Imported mail is offline and cannot send or synchronize.
@@ -43,8 +53,8 @@ xcodebuild -project Dotmail.xcodeproj -scheme Dotmail \
   -destination 'generic/platform=visionOS Simulator' -configuration Debug build
 ```
 
-The simulator labels Room as **Preview** and provides a virtual board and table. In a Debug build, add the launch argument `-RoomPreview` with the sample mailbox to open Room automatically. If there are no placements, the preview places the budget answer and day stack. Move one, quit, and relaunch to check restoration. Remove the argument to stop automatic setup.
+The simulator labels Room as **Preview** and provides a virtual board and table. In a Debug build, add the launch argument `-RoomPreview` with the sample mailbox to open Room automatically. If there are no placements, the preview connects today’s budget answer to yesterday’s day stack. Add `-ThreadPreview` as a second argument to open the reader at the preceding exchange. Move a note, quit, and relaunch to check restoration. Remove the arguments to stop automatic setup.
 
 On a headset, repeat the steps above and check that reopening Room in a different location hides unresolved notes. Move a printed target, cover it, uncover it, then restart the app and look for the print again. Check denied World Sensing access and confirm Desktop windows remain available. Simulator fixtures cannot verify tracking, physical alignment or permission handling.
 
-The Swift package tests dates, overlapping Gmail pages, original answers, snapshots, old workspace compatibility, surface orientation, lost or replaced tracking, and placement persistence and removal. The [Gmail checks](Live/README.md#offline-service-checks) use fictional mail and in-memory responses. Neither test suite connects to a real mailbox.
+The Swift package tests dates, overlapping Gmail pages, original answers, snapshots, old workspace compatibility, surface orientation, lost or replaced tracking, placement persistence and removal, thread navigation, and connections through day stacks. The [Gmail checks](Live/README.md#offline-service-checks) use fictional mail and in-memory responses. Neither test suite connects to a real mailbox.

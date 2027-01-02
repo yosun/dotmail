@@ -24,9 +24,9 @@ Prefer to try it offline? [Download the ZIP](https://github.com/yosun/dotmail/ar
 
 ## Apple Vision Pro
 
-![Dotmail Room preview in the visionOS simulator with a budget answer on a board and yesterday’s stack on a table](docs/vision.png)
+![Dotmail Room preview in the visionOS simulator with a colored thread connecting yesterday’s stack and today’s budget answer, and the previous exchange above the note](docs/vision.png)
 
-Open **Room** on Vision Pro and peel an exchange or a day onto a wall, tabletop or printed image. Open Room again in the same place to see your notes as the headset recognizes their locations. Select a note to jump back to the original answer. You can also keep notes in movable windows.
+Open **Room** on Vision Pro and peel an exchange or a day onto a wall, tabletop or printed image. Open Room again in the same place to see your notes as the headset recognizes their locations. Colored lines connect notes and day stacks from the same conversation in message order. Select **Thread** to browse earlier and later exchanges right above a note, then peel another reply or return to the original message. You can also keep notes in movable windows.
 
 Run [Dotmail.xcodeproj](Vision/Dotmail.xcodeproj) with the sample, a private snapshot or an independent Gmail connection. The screenshot shows the simulator’s preview board and table. Real surfaces and image recognition require a headset. See the [visionOS guide](Vision/README.md) for placement, signing and tests.
 

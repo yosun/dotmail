@@ -5,7 +5,21 @@ import RealityKit
 final class Room {
     enum Phase { case closed, opening, open, closing }
     var phase = Phase.closed
-    var pending: WindowLink?
+    var pending: WindowLink? {
+        didSet { if pending != nil { reading = nil } }
+    }
+    var reading: ThreadSelection?
+    var showThreads = true
+
+    func follow(_ threadID: String, on link: WindowLink, in box: Mailbox) {
+        guard !saving, visible.contains(link), let card = box.source(on: link, threadID: threadID) else { return }
+        pending = nil
+        showThreads = true
+        // Start with the next reply, or the preceding exchange at the end of a thread.
+        guard let reader = ThreadReader(timeline: box.timeline, threadID: threadID, messageID: card.id) else { return }
+        let neighbor = reader.index + 1 < reader.cards.count ? reader.index + 1 : max(reader.index - 1, 0)
+        reading = ThreadSelection(link: link, threadID: threadID, messageID: reader.cards[neighbor].id)
+    }
     var saving = false
     var ready = false
     var problem: String?
@@ -44,6 +58,7 @@ final class Room {
         tracker?.stop()
         tracker = nil
         root.children.removeAll()
+        reading = nil
         visible = []
         foundSurfaces = false
         ready = false
@@ -80,16 +95,25 @@ struct RoomSpace: View {
             if let pending = room.pending, room.ready, let view = attachments.entity(for: "preview") {
                 room.tracker?.attach(view, to: pending, preview: true)
             }
+            if let selection = room.reading, let view = attachments.entity(for: "reader") {
+                room.tracker?.attachReader(view, to: selection.link)
+            }
             for link in room.visible {
                 if let view = attachments.entity(for: link) {
                     room.tracker?.attach(view, to: link)
                 }
             }
         } attachments: {
+            if let selection = room.reading, room.visible.contains(selection.link) {
+                Attachment(id: "reader") {
+                    ConversationCard(selection: selection)
+                        .environment(box).environment(room)
+                }
+            }
             if let pending = room.pending {
                 Attachment(id: "preview") {
                     RoomPaper(link: pending, move: {}, unplace: {})
-                        .environment(box).allowsHitTesting(false).accessibilityHidden(true)
+                        .environment(box).environment(room).allowsHitTesting(false).accessibilityHidden(true)
                 }
             }
             ForEach(box.placements.filter { room.visible.contains($0.link) }) { item in
@@ -101,7 +125,7 @@ struct RoomSpace: View {
                     } unplace: {
                         room.takeDown(item.link, from: box)
                     }
-                    .environment(box)
+                    .environment(box).environment(room)
                 }
             }
         }
@@ -135,6 +159,9 @@ struct RoomSpace: View {
             room.close()
             Task { await dismissRoom() }
         }
+        .onChange(of: room.showThreads) { room.tracker?.connect() }
+        .onChange(of: room.reading?.threadID) { room.tracker?.connect() }
+        .onChange(of: box.threadMap) { room.tracker?.connect() }
         .onChange(of: room.pending) { room.tracker?.refreshSurfaces() }
         .onChange(of: box.placements) { before, after in
             if let link = room.pending, !box.contains(link) { room.pending = nil }

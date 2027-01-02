@@ -70,6 +70,13 @@ struct RoomBar: View {
                     .disabled(room.saving)
                 #endif
                 Button("Cancel") { room.pending = nil }.disabled(room.saving)
+            } else if let selection = room.reading, let card = box.timeline.sources[selection.messageID] {
+                Circle().fill(Color(uiColor: .thread(selection.threadID))).frame(width: 14, height: 14)
+                Text(card.thread.name).font(.headline).lineLimit(1)
+                let count = box.threadMap.links(for: selection.threadID).filter { room.visible.contains($0) }.count
+                Text(count == 1 ? "1 placement" : "\(count) placements").foregroundStyle(.secondary)
+                Spacer()
+                Button("All threads", systemImage: "point.3.connected.trianglepath.dotted") { room.reading = nil }
             } else {
                 let count = box.placements.count
                 let waiting = box.placements.first { $0.pin.image != nil && !room.visible.contains($0.link) }
@@ -81,12 +88,18 @@ struct RoomBar: View {
                     } else if room.visible.count < count {
                         Text("Look around the original location or move a note from Desktop.")
                     } else {
-                        Text("Select a note to read it. Move it or take it down anytime.")
+                        Text("Select Thread on a note to follow the conversation.")
                     }
                 } else {
                     Text("Peel a card or day onto a wall or table, or place a saved note from Desktop.")
                 }
                 Spacer()
+                if room.visible.count > 1 {
+                    Button(room.showThreads ? "Hide threads" : "Show threads",
+                           systemImage: room.showThreads ? "eye.slash" : "eye") {
+                        room.showThreads.toggle()
+                    }
+                }
                 if box.tab != .desktop {
                     Button("Desktop", systemImage: "square.grid.2x2") { box.tab = .desktop }
                 }

@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		01137EF3BC423FF7881AC09E /* RoomMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6D34F925EFC024DE2916C74 /* RoomMap.swift */; };
+		103505D2D95C09C65BB4866C /* ThreadReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D05B1757A773017983607571 /* ThreadReader.swift */; };
 		127F4F391CF978560F66DB31 /* PreviewSurfaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AF6FDAA93D587171B23703 /* PreviewSurfaces.swift */; };
 		149C248A2FB43F2E90C79A88 /* RoomPaper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38882A0557D7AA2DDEEA71A8 /* RoomPaper.swift */; };
 		2F4B8975D96EE2E978197CAB /* ImageTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F59A5621DEC1D066A961D35 /* ImageTarget.swift */; };
 		3638B476F3F7024E6D99C2C2 /* Days.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEDC74B820B35AF39C25205 /* Days.swift */; };
+		36AA58B5AA7F5422CB167DEB /* RoomThreads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686FF35A3F11A47B38087B56 /* RoomThreads.swift */; };
 		3B65D5BD74CB63E94270DE7B /* GmailMail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F85FE02DCED41274A64598B /* GmailMail.swift */; };
 		40E6709BCF494E463D0682B9 /* RoomControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F42379A43EA630D299DB47C /* RoomControls.swift */; };
 		434E2D4BF8879429CBDDF9A7 /* RoomPose.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E6A7EA7B825128468E2D9 /* RoomPose.swift */; };
@@ -26,13 +28,17 @@
 		A5ED2742146D33170AF0AEDF /* Desktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 481459DC6E66659DC176E5C8 /* Desktop.swift */; };
 		AD1E92716E029FA70930F7C0 /* Mailbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFFC108233BBC7E6152A21FD /* Mailbox.swift */; };
 		B140CFBC18188F981F5FD4CD /* Recap.swift in Sources */ = {isa = PBXBuildFile; fileRef = C52AC9DFB4B53087D132D1C1 /* Recap.swift */; };
+		B24E4B014E32EAE81A6E4750 /* ConversationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B8C42AB7D09EE0DB9E3ED3 /* ConversationCard.swift */; };
 		B34BCD051E8307FE3653D73D /* DotmailApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E5AB54A3C1F24FA27F60219 /* DotmailApp.swift */; };
 		D3F930E0CE86F39637EEE230 /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69716C5A962FDEC37E125A4D /* Account.swift */; };
+		DE51364E47C47AE5770D256C /* ThreadMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2607729D990F73EEF719FBD8 /* ThreadMap.swift */; };
+		FA73B38EE9643A0FEE6938D5 /* ThreadCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8193B5257D945D93BB80A8D2 /* ThreadCurve.swift */; };
 		FE3402636E595F3D1365A9F6 /* GmailAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DCFFBA5DB0E51CFF0EEF693 /* GmailAPI.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		03AF6FDAA93D587171B23703 /* PreviewSurfaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSurfaces.swift; sourceTree = "<group>"; };
+		2607729D990F73EEF719FBD8 /* ThreadMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadMap.swift; sourceTree = "<group>"; };
 		2F85FE02DCED41274A64598B /* GmailMail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailMail.swift; sourceTree = "<group>"; };
 		38882A0557D7AA2DDEEA71A8 /* RoomPaper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPaper.swift; sourceTree = "<group>"; };
 		3D27E788CAD1A6B51041168B /* RoomTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomTracker.swift; sourceTree = "<group>"; };
@@ -40,33 +46,39 @@
 		57648BF6889D3A99B7193350 /* Inbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inbox.swift; sourceTree = "<group>"; };
 		5D02C3C27047A9D1D45C0999 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5F42379A43EA630D299DB47C /* RoomControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomControls.swift; sourceTree = "<group>"; };
+		686FF35A3F11A47B38087B56 /* RoomThreads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomThreads.swift; sourceTree = "<group>"; };
 		68E3907DFA76372C88233DED /* Dotmail.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dotmail.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		69716C5A962FDEC37E125A4D /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
 		76FBBD0C9B72941AB9A25D08 /* Room.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Room.swift; sourceTree = "<group>"; };
 		7BD98DBB432E0B160E4459DC /* SurfaceMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceMesh.swift; sourceTree = "<group>"; };
 		7E5AB54A3C1F24FA27F60219 /* DotmailApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DotmailApp.swift; sourceTree = "<group>"; };
 		7F59A5621DEC1D066A961D35 /* ImageTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageTarget.swift; sourceTree = "<group>"; };
+		8193B5257D945D93BB80A8D2 /* ThreadCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadCurve.swift; sourceTree = "<group>"; };
 		90E020CC701762654D6174D0 /* History.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
 		9DCFFBA5DB0E51CFF0EEF693 /* GmailAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailAPI.swift; sourceTree = "<group>"; };
 		9DEDC74B820B35AF39C25205 /* Days.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Days.swift; sourceTree = "<group>"; };
 		A11E6A7EA7B825128468E2D9 /* RoomPose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPose.swift; sourceTree = "<group>"; };
 		AE9C1558DBA74409D8AE6AFD /* GmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailService.swift; sourceTree = "<group>"; };
 		C52AC9DFB4B53087D132D1C1 /* Recap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recap.swift; sourceTree = "<group>"; };
+		D05B1757A773017983607571 /* ThreadReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreadReader.swift; sourceTree = "<group>"; };
 		D6A0DA6A5C5144BE323E6729 /* Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sample.swift; sourceTree = "<group>"; };
+		E4B8C42AB7D09EE0DB9E3ED3 /* ConversationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationCard.swift; sourceTree = "<group>"; };
 		EFFC108233BBC7E6152A21FD /* Mailbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mailbox.swift; sourceTree = "<group>"; };
 		F6D34F925EFC024DE2916C74 /* RoomMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomMap.swift; sourceTree = "<group>"; };
-		"TEMP_9E9CAC5A-57BE-4F6F-92D5-DBDFA850A003" /* Settings.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Settings.xcconfig; sourceTree = "<group>"; };
+		"TEMP_24D7D06D-C202-4F91-BF81-A945B0C88C4E" /* Settings.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Settings.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		45432E557631CFA03E8C3051 /* Room */ = {
 			isa = PBXGroup;
 			children = (
+				E4B8C42AB7D09EE0DB9E3ED3 /* ConversationCard.swift */,
 				7F59A5621DEC1D066A961D35 /* ImageTarget.swift */,
 				03AF6FDAA93D587171B23703 /* PreviewSurfaces.swift */,
 				76FBBD0C9B72941AB9A25D08 /* Room.swift */,
 				5F42379A43EA630D299DB47C /* RoomControls.swift */,
 				38882A0557D7AA2DDEEA71A8 /* RoomPaper.swift */,
+				686FF35A3F11A47B38087B56 /* RoomThreads.swift */,
 				3D27E788CAD1A6B51041168B /* RoomTracker.swift */,
 				7BD98DBB432E0B160E4459DC /* SurfaceMesh.swift */,
 			);
@@ -98,6 +110,9 @@
 				F6D34F925EFC024DE2916C74 /* RoomMap.swift */,
 				A11E6A7EA7B825128468E2D9 /* RoomPose.swift */,
 				D6A0DA6A5C5144BE323E6729 /* Sample.swift */,
+				8193B5257D945D93BB80A8D2 /* ThreadCurve.swift */,
+				2607729D990F73EEF719FBD8 /* ThreadMap.swift */,
+				D05B1757A773017983607571 /* ThreadReader.swift */,
 			);
 			path = History;
 			sourceTree = "<group>";
@@ -128,10 +143,10 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
-		"TEMP_76CACB7F-B4C4-4271-8070-B10CAD7C0BDC" /* Vision */ = {
+		"TEMP_2A2D0CE6-2D3A-40F6-93EA-3DAA94BB4DB6" /* Vision */ = {
 			isa = PBXGroup;
 			children = (
-				"TEMP_9E9CAC5A-57BE-4F6F-92D5-DBDFA850A003" /* Settings.xcconfig */,
+				"TEMP_24D7D06D-C202-4F91-BF81-A945B0C88C4E" /* Settings.xcconfig */,
 			);
 			path = Vision;
 			sourceTree = "<group>";
@@ -207,6 +222,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D3F930E0CE86F39637EEE230 /* Account.swift in Sources */,
+				B24E4B014E32EAE81A6E4750 /* ConversationCard.swift in Sources */,
 				3638B476F3F7024E6D99C2C2 /* Days.swift in Sources */,
 				A5ED2742146D33170AF0AEDF /* Desktop.swift in Sources */,
 				B34BCD051E8307FE3653D73D /* DotmailApp.swift in Sources */,
@@ -224,9 +240,13 @@
 				01137EF3BC423FF7881AC09E /* RoomMap.swift in Sources */,
 				149C248A2FB43F2E90C79A88 /* RoomPaper.swift in Sources */,
 				434E2D4BF8879429CBDDF9A7 /* RoomPose.swift in Sources */,
+				36AA58B5AA7F5422CB167DEB /* RoomThreads.swift in Sources */,
 				7767F4147AF4D2E5A87DA091 /* RoomTracker.swift in Sources */,
 				95AEF9067986F43F29C582B4 /* Sample.swift in Sources */,
 				4A0B2D2A9BC1E5EB75690D8B /* SurfaceMesh.swift in Sources */,
+				FA73B38EE9643A0FEE6938D5 /* ThreadCurve.swift in Sources */,
+				DE51364E47C47AE5770D256C /* ThreadMap.swift in Sources */,
+				103505D2D95C09C65BB4866C /* ThreadReader.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -235,7 +255,7 @@
 /* Begin XCBuildConfiguration section */
 		32EB89D48F01E2066ED5E8CD /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_9E9CAC5A-57BE-4F6F-92D5-DBDFA850A003" /* Settings.xcconfig */;
+			baseConfigurationReference = "TEMP_24D7D06D-C202-4F91-BF81-A945B0C88C4E" /* Settings.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = Info.plist;
@@ -378,7 +398,7 @@
 		};
 		E1750D684329E2DBB7758729 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = "TEMP_9E9CAC5A-57BE-4F6F-92D5-DBDFA850A003" /* Settings.xcconfig */;
+			baseConfigurationReference = "TEMP_24D7D06D-C202-4F91-BF81-A945B0C88C4E" /* Settings.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				INFOPLIST_FILE = Info.plist;
