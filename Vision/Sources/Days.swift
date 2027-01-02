@@ -69,7 +69,6 @@ struct Days: View {
 
 private struct DayColumn: View {
     @Environment(Mailbox.self) private var box
-    @Environment(\.openWindow) private var openWindow
     let period: Period
     let scale: Scale
     let drill: () -> Void
@@ -87,9 +86,7 @@ private struct DayColumn: View {
                 }
                 Spacer()
                 if scale == .day {
-                    Button(saved ? "Open stack" : "Peel day", systemImage: "square.stack.3d.up") {
-                        openWindow(id: "stack", value: box.peelDay(period))
-                    }.font(.callout)
+                    PeelButton(saved: saved, stack: true) { box.peelDay(period) }
                 } else {
                     Button("Browse days", systemImage: "calendar") { drill() }.font(.callout)
                 }
@@ -177,15 +174,9 @@ struct DayCard: View {
 
 struct Peel: View {
     @Environment(Mailbox.self) private var box
-    @Environment(\.openWindow) private var openWindow
     let id: String
 
     var body: some View {
-        let saved = box.mail.notes.contains(id)
-        Button(saved ? "Open note" : "Peel", systemImage: saved ? "arrow.up.right.square" : "note") {
-            openWindow(id: "note", value: box.peel(id))
-        }
-        .font(.callout)
-        .help(saved ? "Open in a separate window" : "Save to Desktop and open in a separate window")
+        PeelButton(saved: box.mail.notes.contains(id)) { box.peel(id) }
     }
 }

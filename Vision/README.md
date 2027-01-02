@@ -14,6 +14,18 @@ A card pairs an incoming message with the preceding outgoing message when adjace
 
 **AI recap** is optional. It uses Apple’s on-device Foundation Models framework when available on visionOS 26 or later with Apple Intelligence ready. It summarizes recent excerpts from the selected conversation or period. Mail stays readable without the model. Check generated details against the original messages.
 
+## Leave an answer in the room
+
+**Room** opens a mixed immersive space. Allow World Sensing on Vision Pro. Your notes appear while Room is open. **Exit Room** hides them and keeps their positions.
+
+1. Open **Room** and peel yesterday’s **Location budget** card. Look around for a teal wall or tabletop. Pinch the spot for the center of the note, or pinch and drag over a highlighted surface to preview it. Release to place. Leave space for a 36 × 26 cm note. **Cancel** keeps the Desktop copy.
+2. Use **Peel day** to place a stack on the table. A wall note faces you. A table note lies flat with the bottom edge toward you. Select a note to reopen its original message or a stack to browse that day.
+3. Quit Dotmail, return to the same place, and open **Room**. Look around while the headset finds the saved spots. The counter shows how many notes it has located. A wall or table note stays at a fixed location, even if you move the furniture.
+4. For a movable target, select **Image target** while placing. Choose the exact artwork from Files, name it and enter the print’s width in centimeters. **Use image** associates the note with the print. Look at the real print to reveal the note. It follows the image when recognized and hides when tracking is lost. Use a flat, detailed print in good light. Identical copies can’t be distinguished. Dotmail accepts up to eight different targets, one note or stack per image.
+5. Select **Move** to choose a new spot, or **Take down** to keep the Desktop copy and forget its placement. Both actions are available from Desktop even if a location or image can’t be found. Removing a Desktop item also removes its placement. Your source messages stay intact.
+
+Room uses [ARKit world anchors](https://developer.apple.com/documentation/visionos/tracking-points-in-world-space) for fixed locations and [image tracking](https://developer.apple.com/documentation/visionos/tracking-images-in-3d-space) for prints. Dotmail saves anchor IDs and reduced copies of chosen images in the local workspace. It does not save a room scan, upload target images, or put placements into history snapshots. Switching workspaces clears these associations. If recognition fails after the room changes or tracking data is reset, place the note again from Desktop.
+
 ## Bring your own mail
 
 - **Offline copy**. In Dotmail on your Mac, load the history you need. Choose **Settings → Export for Vision Pro**. The JSON contains loaded mail, including archived messages, and saved Desktop links. Keep this plain-text file private. Transfer it to Files on Vision Pro. In Dotmail, tap the gear next to **Sample** or **Snapshot**, select **Import history**, choose the file and confirm replacement. The import limit is 32 MB. Imported mail is offline and cannot send or synchronize.
@@ -31,4 +43,8 @@ xcodebuild -project Dotmail.xcodeproj -scheme Dotmail \
   -destination 'generic/platform=visionOS Simulator' -configuration Debug build
 ```
 
-The Swift package tests the history model on macOS. It covers dates, overlapping Gmail pages, selection of earlier answers, snapshots, and invalid input. The [Gmail checks](Live/README.md#offline-service-checks) use fictional mail and in-memory responses. Neither test suite connects to a real mailbox.
+The simulator labels Room as **Preview** and provides a virtual board and table. In a Debug build, add the launch argument `-RoomPreview` with the sample mailbox to open Room automatically. If there are no placements, the preview places the budget answer and day stack. Move one, quit, and relaunch to check restoration. Remove the argument to stop automatic setup.
+
+On a headset, repeat the steps above and check that reopening Room in a different location hides unresolved notes. Move a printed target, cover it, uncover it, then restart the app and look for the print again. Check denied World Sensing access and confirm Desktop windows remain available. Simulator fixtures cannot verify tracking, physical alignment or permission handling.
+
+The Swift package tests dates, overlapping Gmail pages, original answers, snapshots, old workspace compatibility, surface orientation, lost or replaced tracking, and placement persistence and removal. The [Gmail checks](Live/README.md#offline-service-checks) use fictional mail and in-memory responses. Neither test suite connects to a real mailbox.

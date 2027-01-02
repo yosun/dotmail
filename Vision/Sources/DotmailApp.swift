@@ -5,11 +5,13 @@ enum HomeKey: String, Codable, Hashable { case mail }
 @main
 struct DotmailApp: App {
     @State private var box = Mailbox()
+    @State private var room = Room()
 
     var body: some Scene {
         WindowGroup("Dotmail", id: "home", for: HomeKey.self) { _ in
             Home()
                 .environment(box)
+                .environment(room)
                 .frame(minWidth: 900, minHeight: 600)
         } defaultValue: { .mail }
         .defaultSize(width: 1180, height: 805)
@@ -17,12 +19,18 @@ struct DotmailApp: App {
 
         notes(stack: false)
         notes(stack: true)
+
+        ImmersiveSpace(id: "room") {
+            RoomSpace().environment(box).environment(room)
+        }
+        .immersionStyle(selection: .constant(.mixed), in: .mixed)
     }
 
     private func notes(stack: Bool) -> some Scene {
         WindowGroup("Desktop", id: stack ? "stack" : "note", for: WindowLink.self) { $link in
             NoteWindow(link: link)
                 .environment(box)
+                .environment(room)
                 .frame(minWidth: 370, minHeight: 320)
         }
         .defaultSize(width: 450, height: stack ? 630 : 340)
@@ -38,6 +46,7 @@ struct DotmailApp: App {
 }
 
 struct Home: View {
+    @Environment(Room.self) private var room
     @Environment(Mailbox.self) private var box
     @State private var settings = false
     @State private var writing = false
@@ -69,12 +78,14 @@ struct Home: View {
                         .labelStyle(.iconOnly)
                         .disabled(box.busy)
                 }
+                RoomButton()
                 Button(box.mode.rawValue, systemImage: "gearshape") { settings = true }
                     .disabled(box.busy)
             }
             .padding(.horizontal, 32)
             .padding(.vertical, 18)
             Divider()
+            if room.phase == .open { RoomBar() }
             if let warning = box.warning {
                 HStack {
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)

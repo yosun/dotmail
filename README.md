@@ -24,9 +24,11 @@ Prefer to try it offline? [Download the ZIP](https://github.com/yosun/dotmail/ar
 
 ## Apple Vision Pro
 
-![Dotmail in the visionOS simulator with a peeled budget answer in its own window](docs/vision.png)
+![Dotmail Room preview in the visionOS simulator with a budget answer on a board and yesterday’s stack on a table](docs/vision.png)
 
-Open [Vision/Dotmail.xcodeproj](Vision/Dotmail.xcodeproj) and run the Dotmail scheme on an Apple Vision Pro simulator. Peel notes and day stacks into their own movable windows. Use the included sample, import a private snapshot, or configure an independent Gmail connection. See the [visionOS guide](Vision/README.md) for setup, signing and tests.
+Open **Room** on Vision Pro and peel an exchange or a day onto a wall, tabletop or printed image. Open Room again in the same place to see your notes as the headset recognizes their locations. Select a note to jump back to the original answer. You can also keep notes in movable windows.
+
+Run [Dotmail.xcodeproj](Vision/Dotmail.xcodeproj) with the sample, a private snapshot or an independent Gmail connection. The screenshot shows the simulator’s preview board and table. Real surfaces and image recognition require a headset. See the [visionOS guide](Vision/README.md) for placement, signing and tests.
 
 For a snapshot, choose **Settings → Export for Vision Pro** on Mac. The plain-text JSON contains all loaded conversations, including archived mail, and your Desktop links. Drafts and credentials are excluded. Keep the file private. In the headset app, open the gear menu and choose **Import history**. Snapshots are offline copies up to 32 MB. The two Desktops are independent.
 

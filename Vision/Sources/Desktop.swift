@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct Desktop: View {
+    @Environment(Room.self) private var room
     @Environment(Mailbox.self) private var box
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissWindow) private var dismissWindow
@@ -68,15 +69,22 @@ struct Desktop: View {
                         .padding(.horizontal, 6).offset(y: 6)
                 }
             }
+            if let pin = box.placement(for: link)?.pin {
+                Label(pin.label, systemImage: pin.image == nil ? "pin.fill" : "photo")
+                    .font(.callout).lineLimit(1).padding(.top, 14).padding(.horizontal, 16)
+            }
             HStack {
-                Button("Open", systemImage: "arrow.up.right.square") {
-                    openWindow(id: link.stack ? "stack" : "note", value: link)
-                }
+                PlaceButton(link: link)
                 Spacer()
+                if box.placement(for: link) != nil {
+                    Button("Take down", systemImage: "pin.slash") {
+                        room.takeDown(link, from: box)
+                    }.labelStyle(.iconOnly).help("Take down and keep on Desktop")
+                }
                 Button("Remove", systemImage: "xmark") {
                     dismissWindow(id: link.stack ? "stack" : "note", value: link)
                     box.remove(link)
-                }
+                }.labelStyle(.iconOnly).help("Remove from Room and Desktop")
             }
             .padding(.horizontal, 10).padding(.vertical, 12)
             .font(.callout)
@@ -113,6 +121,7 @@ struct NoteWindow: View {
                         Label("Desktop", systemImage: "note").font(.headline)
                     }
                     Spacer()
+                    PlaceButton(link: link).labelStyle(.iconOnly)
                     Button("Remove") {
                         box.remove(link)
                         dismiss()

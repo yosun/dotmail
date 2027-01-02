@@ -1,27 +1,6 @@
 import Foundation
 import Observation
 
-enum Mode: String, Codable {
-    case demo = "Sample"
-    case snapshot = "Snapshot"
-    case live = "Gmail"
-}
-
-struct Workspace: Codable {
-    var id = UUID()
-    var mode: Mode
-    var mail: History
-    var owner: String?
-    var dot: String?
-    var next: String?
-}
-
-struct WindowLink: Hashable, Codable {
-    let workspace: UUID
-    let id: String
-    var stack = false
-}
-
 enum Tab: String, CaseIterable, Identifiable {
     case inbox = "Inbox", days = "Days", desktop = "Desktop"
     var id: Self { self }
@@ -35,6 +14,7 @@ final class Mailbox {
     private var workspace = Workspace(mode: .demo, mail: .sample())
     private(set) var timeline = Timeline([])
     private(set) var busy = false
+    private(set) var canRetireAnchors = true
     var warning: String?
     var tab = Tab.days
     var focus: String?
@@ -56,6 +36,8 @@ final class Mailbox {
             do {
                 workspace = try JSONDecoder().decode(Workspace.self, from: Data(contentsOf: file))
             } catch {
+                // A transient read failure must never delete the owner's ARKit anchors.
+                canRetireAnchors = false
                 warning = "Couldn’t read your saved mail. Showing the sample. Changes will replace local data."
             }
         }
@@ -77,7 +59,8 @@ final class Mailbox {
         }
     }
 
-    private func persist(reindex: Bool = true) {
+    @discardableResult
+    private func persist(reindex: Bool = true) -> Bool {
         if reindex { timeline = Timeline(mail.threads) }
         do {
             var parent = file.deletingLastPathComponent()
@@ -86,8 +69,11 @@ final class Mailbox {
             attributes.isExcludedFromBackup = true
             try parent.setResourceValues(attributes)
             try JSONEncoder().encode(workspace).write(to: file, options: [.atomic, .completeFileProtection])
+            canRetireAnchors = true
+            return true
         } catch {
             warning = "Couldn’t save this change on the device. It may be lost when Dotmail closes."
+            return false
         }
     }
 
@@ -109,11 +95,28 @@ final class Mailbox {
         return link(key, stack: true)
     }
 
+    var placements: [Placement] { workspace.placements ?? [] }
+
+    func contains(_ link: WindowLink) -> Bool { workspace.contains(link) }
+    func placement(for link: WindowLink) -> Placement? { workspace.placement(for: link) }
+
+    // Preserve the previous pin until its replacement is safely on disk.
+    func place(_ link: WindowLink, at pin: Pin?) throws {
+        guard contains(link) else { throw PlacementError.missing }
+        let old = workspace
+        if let pin { try workspace.place(link, at: pin) }
+        else { workspace.unplace(link) }
+        guard persist(reindex: false) else {
+            workspace = old
+            throw PlacementError.save
+        }
+    }
+
     func remove(_ key: WindowLink) {
-        guard key.workspace == id else { return }
-        if key.stack { workspace.mail.stacks.removeAll { $0.id == key.id } }
-        else { workspace.mail.notes.removeAll { $0 == key.id } }
-        persist(reindex: false)
+        guard contains(key) else { return }
+        let old = workspace
+        workspace.remove(key)
+        if !persist(reindex: false) { workspace = old }
     }
 
     func replace(_ snapshot: History?) {

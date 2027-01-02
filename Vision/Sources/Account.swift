@@ -91,11 +91,11 @@ struct Account: View {
             Button("Cancel", role: .cancel) {}
         } message: { choice in
             if choice == .disconnect {
-                Text("This clears the local credential, saved messages and Desktop. You can revoke Google access in your Google Account.")
+                Text("This clears the local credential, saved messages, Desktop, room placements and image targets. You can revoke Google access in your Google Account.")
             } else if choice == .snapshot {
-                Text("Replace local mail and Desktop with \(pending?.threads.count ?? 0) imported conversations? The original file stays unchanged.")
+                Text("Clear room placements and image targets and replace local mail and Desktop with \(pending?.threads.count ?? 0) imported conversations? The original file stays unchanged.")
             } else {
-                Text("Switching mailboxes replaces this device’s mail and Desktop notes. Your original mail in Gmail stays unchanged.")
+                Text("Switching mailboxes replaces this device’s mail, Desktop notes, room placements and image targets. Your original mail in Gmail stays unchanged.")
             }
         }
     }
