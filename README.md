@@ -4,15 +4,31 @@
 
 You ask Dot five things at once. By the time you get back to the first one, the answer is somewhere up there. So you scroll. Or ask again.
 
-Give each topic its own thread. See what’s new across all of them in one inbox, search for the few words you remember, and reply right where you left off.
+Give each topic its own thread. When you don't remember what to search for, browse the questions you asked that day and the answers you got. Peel off an exchange or a whole day to keep it close.
 
-Dotmail is an independent, open-source macOS app that works through your [Dot email address](https://help.openai.com/en/articles/20001732). Start a thread here and continue in Gmail. It organizes your emails with Dot, not your existing ChatGPT history.
+Dotmail is an independent, open-source app for macOS and [Apple Vision Pro](Vision/README.md). It organizes email with your [Dot email address](https://help.openai.com/en/articles/20001732). Start a thread here and continue in Gmail. ChatGPT history is separate.
 
-![Dotmail's Dot theme with six fictional threads and a conversation about shooting a lighthouse](docs/inbox.png)
+![Three days of fictional exchanges in Dotmail, with the budget and lighthouse conversations side by side](docs/days.png)
 
-**[Try the live demo](https://yosun.github.io/dotmail/)** · No download or sign-in. Search for `foghorn`, switch from Dot to Classic, or open Desktop → Travel. The demo uses fictional messages, cannot send mail, and resets when you reload.
+**[Try Days](https://yosun.github.io/dotmail/#days)** · Peel yesterday’s answer about permits. Open Desktop, then select the yellow note to see the original answer with today’s reply below it. The demo uses fictional messages, cannot send mail, and resets when you reload.
 
 Prefer to try it offline? [Download the ZIP](https://github.com/yosun/dotmail/archive/refs/heads/main.zip), unzip it and open **index.html** directly in a browser.
+
+## Browse your history
+
+- **Days** includes archived conversations. It groups messages by local date, even if a draft changes the thread's sort order. Switch between Day, Week, Month and Year. Select a period to zoom in. The arrows skip empty periods. Weeks begin on Monday.
+- **Peel** saves a link to the original exchange. **Peel day** saves all exchanges loaded for that date in the selected space, including cards beyond the first ten. New messages leave a saved stack intact. Removing a note leaves the original mail intact.
+- **AI recaps** in the Mac inbox summarizes visible threads one at a time. Select **AI recap** inside a conversation or a week, month or year to check the source messages. Recaps use up to 6,000 characters of recent excerpts. They can miss context or contain errors. Drafts stay out of the recap.
+- **Local processing** uses Apple Intelligence on a supported Mac with macOS 26 or newer and Swift tools 26 or newer. If the model isn't available, original excerpts remain readable. The public demo and file preview always use excerpts. Generated summaries stay in memory until reload.
+- **Load older messages** brings in earlier pages. Both history and search cover loaded mail. When search matches a message, the preview and highlight take you to the best matching message, even after a later reply.
+
+## Apple Vision Pro
+
+![Dotmail in the visionOS simulator with a peeled budget answer in its own window](docs/vision.png)
+
+Open [Vision/Dotmail.xcodeproj](Vision/Dotmail.xcodeproj) and run the Dotmail scheme on an Apple Vision Pro simulator. Peel notes and day stacks into their own movable windows. Use the included sample, import a private snapshot, or configure an independent Gmail connection. See the [visionOS guide](Vision/README.md) for setup, signing and tests.
+
+For a snapshot, choose **Settings → Export for Vision Pro** on Mac. The plain-text JSON contains all loaded conversations, including archived mail, and your Desktop links. Drafts and credentials are excluded. Keep the file private. In the headset app, open the gear menu and choose **Import history**. Snapshots are offline copies up to 32 MB. The two Desktops are independent.
 
 ## One inbox, or just the topic you’re working on
 
@@ -48,7 +64,7 @@ Prefer to try it offline? [Download the ZIP](https://github.com/yosun/dotmail/ar
 | Gmail and Dot | Real mail, subject tags and any optional receipt instructions. Provider policies still apply. |
 | macOS login Keychain | Imported OAuth client and refresh token. Protect the original downloaded JSON separately. |
 | ~/Library/Application Support/Dotmail Community | Single profile, private server path, connection state and **plain-text** synced mail and saved drafts. |
-| Browser profile | Local drafts, pending sends, preferences. A queued message needs the app open to run. Clearing site data can lose unsent work. |
+| Browser profile | Local drafts, Desktop links, pending sends and preferences. A queued message needs the app open to run. Clearing site data can lose unsent work and saved links. |
 
 Google grants **mailbox-wide read and send** permissions, not a per-contact grant. The client filters for your configured pair, checks the signed-in profile and restricts outgoing mail to your Dot. Incoming mail needs a matching Gmail authentication result. The inbox skips oversized messages, CC/BCC and some forwarded mail. Check Gmail if something is missing. Local labels and archive status do not reorganize Gmail.
 
@@ -58,11 +74,17 @@ Use only on a trusted personal Mac. Never publish the local server, share its UR
 
 ```sh
 python3 -m unittest -v
+node --test test_history.cjs
+swift test --package-path Vision
 ```
 
 Tests simulate Gmail with a disposable profile. They cover reply headers, duplicate attempts, uncertain sends, wrong destinations and draft persistence. The frontend is plain HTML, CSS and JavaScript. The Python server binds to loopback only. Please use fictional data for contributions and screenshots. The repository uses an allowlist in .gitignore; explicitly add new source files to it.
 
 MIT licensed. Unofficial community project, not affiliated with or endorsed by OpenAI, Google or Apple.
+
+### Sharing the history view
+
+The history view lives in the marked block in `index.html`. After changing it, use `python3 sync_history.py ../demo/index.html` with the path to an integrated Pages checkout. The copier leaves the surrounding app, private server hooks and demo sandbox separate. Test both builds before publishing.
 
 ### Markdown
 Use **Preview** in the composer (+ → Preview in compact themes). Headings, lists, tables, links and fenced code render locally. The message stays plain Markdown for copying and sending. Raw HTML and inline images are disabled. The bundled markdown-it renderer includes its MIT license.

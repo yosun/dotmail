@@ -1,0 +1,45 @@
+name: Dotmail
+options:
+  deploymentTarget:
+    visionOS: "2.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: 1
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Dotmail:
+    platform: visionOS
+    type: application
+    sources:
+      - Sources
+      - path: Live
+        excludes:
+          - Tests
+          - README.md
+      - path: Assets.xcassets
+        optional: true
+      - path: Recap.swift
+        optional: true
+    configFiles:
+      Debug: Settings.xcconfig
+      Release: Settings.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.dotmail.vision
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "7"
+        INFOPLIST_FILE: Info.plist
+schemes:
+  Dotmail:
+    build:
+      targets:
+        Dotmail: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,7 +1,7 @@
 """Private local state. Only explicit, versioned owner actions can mutate it."""
 
 import socket, json, os, secrets, tempfile, threading, time
-import dotmail, mail_auth
+import dotmail, mail_auth, recap
 
 from settings import ROOT
 
@@ -225,6 +225,20 @@ def handle(h, cfg, write):
             if h.headers.get("X-Workbench-Status") == "1":
                 return reply(200, info)
             return reply(200, snapshot(info))
+        if p["op"] == "recap":
+            # Read-only. Don't hold the mailbox or sync lock during inference.
+            if set(p) != {"op", "version", "text"} or type(p["text"]) != str:
+                return reply(400, {"error": "Select text to recap."})
+            text = p["text"]
+            if len(text) > recap.LIMIT:
+                return reply(413, {"error": "Choose up to 6,000 characters to recap."})
+            try:
+                ok = text.strip() and valid(text, recap.LIMIT, True)
+            except UnicodeError:
+                ok = False
+            if not ok:
+                return reply(400, {"error": "Choose valid text to recap."})
+            return reply(*recap.summarize(text))
         if p["op"] in ("sync", "older", "headers"):
             if set(p) != {"op", "version"}:
                 return reply(400)

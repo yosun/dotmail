@@ -1,0 +1,5 @@
+// Register an iOS OAuth client for the signed app's bundle ID.
+// Override in Local.xcconfig or pass build settings to xcodebuild.
+GOOGLE_CLIENT_ID =
+GOOGLE_REVERSED_CLIENT_ID = org.dotmail.vision.unconfigured
+#include? "Local.xcconfig"
